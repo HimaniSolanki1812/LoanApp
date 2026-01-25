@@ -42,4 +42,4 @@ It enables financial institutions and banks to securely record, track, and disca
 ---
 
 ## Author
-- [Himani Solanki]
+- Himani Solanki
