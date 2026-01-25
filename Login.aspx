@@ -22,7 +22,7 @@
             Email:<asp:TextBox ID="txtEmail" runat="server"></asp:TextBox>
         </p>
         <p>
-            Password:<asp:TextBox ID="txtPassword" runat="server" TextMode="Password"></asp:TextBox><asp:Label ID="lblError" runat="server" ForeColor="Red"></asp:Label>
+            Password:<asp:TextBox ID="txtPassword" runat="server" TextMode="Password"></asp:TextBox><asp:Label ID="lblmsg" runat="server" ForeColor="Red"></asp:Label>
         </p>
         <p>
             &nbsp;</p>

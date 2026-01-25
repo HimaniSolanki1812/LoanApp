@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Configuration;
+using System.Data.SqlClient;
 using System.Linq;
 using System.Web;
 using System.Web.UI;
@@ -16,11 +18,32 @@ namespace LoanApp
 
         protected void Button1_Click(object sender, EventArgs e)
         {
-            if (txtEmail.Text != "" && txtPassword.Text != "")
+            string username = txtEmail.Text.Trim();
+            
+            string password = txtPassword.Text.Trim();
+
+            SqlConnection con = new SqlConnection(@"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=C:\Users\admin\Documents\loan_application.mdf;Integrated Security=True;Connect Timeout=30");
+
+
+            con.Open();   // ✅ Open
+
+            string query = "SELECT * FROM Login " +
+                           "WHERE UserEmail=@UserEmail AND Password=@Password";
+
+            SqlCommand cmd = new SqlCommand(query, con);
+            cmd.Parameters.AddWithValue("@UserEmail", username);
+            cmd.Parameters.AddWithValue("@Password", password);
+
+            SqlDataReader dr = cmd.ExecuteReader();
+            if (dr.Read())
             {
                 Session["Email"] = txtEmail.Text;
-                Response.Redirect("Home_Page.aspx");
+                Response.Redirect("NewApplication.aspx");
             }
+            con.Close();
         }
     }
+
+    
 }
+

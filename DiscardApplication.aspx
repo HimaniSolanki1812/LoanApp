@@ -1,4 +1,4 @@
-﻿<%@ Page Title="Home" Language="C#" MasterPageFile="~/main.Master" AutoEventWireup="true" CodeBehind="Home_Page.aspx.cs" Inherits="LoanApp.Home_Page" %>
+﻿<%@ Page Title="Home" Language="C#" MasterPageFile="~/main.Master" AutoEventWireup="true" CodeBehind="DiscardApplication.aspx.cs" Inherits="LoanApp.DiscardApplication"%>
 
 <asp:Content ID="ContentHead" ContentPlaceHolderID="head" runat="server">
     <title>Home - HDFC Loans</title>
@@ -10,15 +10,15 @@
 <asp:Label ID="Label9" runat="server" Text="Loan No.:"></asp:Label>
 <asp:TextBox ID="TextBox5" runat="server"></asp:TextBox>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-<asp:Button ID="Button4" runat="server" Text="Get Loan Details" />
+<asp:Button ID="Button4" runat="server" Text="Get Loan Details" OnClick="Button4_Click1" />
 <br />
 <br />
     <asp:Label ID="Label1" runat="server" Text="Saving Account No. :"></asp:Label>
-<asp:TextBox ID="TextBox1" runat="server"></asp:TextBox>
+<asp:TextBox ID="TextBox1" runat="server" OnTextChanged="TextBox1_TextChanged"></asp:TextBox>
 <br />
 <br />
 <asp:Label ID="Label2" runat="server" Text="Account Holder Name:"></asp:Label>
-<asp:TextBox ID="TextBox2" runat="server"></asp:TextBox>
+<asp:TextBox ID="TextBox2" runat="server" OnTextChanged="TextBox2_TextChanged"></asp:TextBox>
 <br />
 <br />
 <asp:Label ID="Label3" runat="server" Text="Loan Category:"></asp:Label>
@@ -40,13 +40,14 @@
 <br />
 <br />
 <asp:Label ID="Label7" runat="server" Text="Current Address:"></asp:Label>
-<textarea id="TextArea1" cols="20" name="S1" rows="2"></textarea><br />
+<asp:TextBox ID="TextArea1" runat="server" TextMode="MultiLine" Rows="2" Columns="20"></asp:TextBox>
+<br />
 <br />
 <asp:Label ID="Label8" runat="server" Text="Loan Remarks:"></asp:Label>
-<textarea id="TextArea2" cols="20" name="S2" rows="2"></textarea><br />
+<asp:TextBox ID="TextArea2" runat="server" TextMode="MultiLine" Rows="2" Columns="20"></asp:TextBox><br />
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
 <br />
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-<asp:Button ID="Button3" runat="server" Text="Discard Application" />
+<asp:Button ID="Button3" runat="server" Text="Discard Application" OnClick="Button3_Click" />
 
 </asp:Content>
